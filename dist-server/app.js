@@ -66,7 +66,7 @@ app.use(_express["default"].urlencoded({
 }));
 app.use((0, _cookieParser["default"])());
 app.use((0, _expressSession["default"])({
-  secret: "cats",
+  secret: process.env.SESSION_SECRET || process.env.JWT_SECURE_KEY,
   resave: false,
   saveUninitialized: true
 }));
